@@ -1,0 +1,1288 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empresas colaboradoras de pasantía 2025-2026</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #637083;
+      --line: #d9e0ea;
+      --panel: #ffffff;
+      --soft: #f3f6fa;
+      --brand: #0f766e;
+      --brand-dark: #115e59;
+      --accent: #b45309;
+      --radius: 8px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f7f9fc;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .page-shell {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #103b4a 0%, #0f766e 54%, #d9a441 100%);
+      color: white;
+      padding: 48px 0 32px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.6fr);
+      gap: 28px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      opacity: 0.86;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 850px;
+      font-size: clamp(2.1rem, 5vw, 4.7rem);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .hero p:not(.eyebrow) {
+      max-width: 760px;
+      margin: 18px 0 0;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 1.05rem;
+    }
+
+    .stats {
+      display: grid;
+      gap: 10px;
+    }
+
+    .stat {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: var(--radius);
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 4px;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.9rem;
+    }
+
+    main { padding: 28px 0 48px; }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: grid;
+      gap: 14px;
+      padding: 16px;
+      margin-bottom: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 14px 36px rgba(23, 32, 51, 0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .search-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    label { font-weight: 800; }
+
+    input[type="search"] {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0 14px;
+      color: var(--ink);
+      font: inherit;
+      background: var(--soft);
+    }
+
+    input[type="search"]:focus,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid rgba(15, 118, 110, 0.22);
+      outline-offset: 2px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0 13px;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 750;
+      background: white;
+      cursor: pointer;
+    }
+
+    button:hover,
+    button.is-active {
+      border-color: var(--brand);
+      color: white;
+      background: var(--brand);
+    }
+
+    .result-count {
+      white-space: nowrap;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .directory {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .company-card {
+      display: grid;
+      align-content: start;
+      gap: 15px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      background: var(--panel);
+      box-shadow: 0 10px 24px rgba(23, 32, 51, 0.06);
+    }
+
+    .company-main {
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    .company-mark {
+      display: grid;
+      width: 46px;
+      aspect-ratio: 1;
+      place-items: center;
+      border-radius: 8px;
+      background: #e7f4f2;
+      color: var(--brand-dark);
+      font-weight: 900;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    .company-card p {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .area-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .area-tags span {
+      border: 1px solid #f1d99f;
+      border-radius: 999px;
+      padding: 4px 9px;
+      color: #7c3f07;
+      background: #fff8e6;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    details {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+
+    summary {
+      color: var(--brand-dark);
+      font-weight: 850;
+      cursor: pointer;
+    }
+
+    ul {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    li + li { margin-top: 4px; }
+
+    .empty-state {
+      display: none;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      text-align: center;
+      color: var(--muted);
+      background: white;
+    }
+
+    footer {
+      padding: 22px 0 32px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .directory { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell { width: min(100% - 22px, 1120px); }
+      header { padding: 34px 0 24px; }
+      .stats { grid-template-columns: 1fr; }
+      .search-row { grid-template-columns: 1fr; }
+      .result-count { white-space: normal; }
+      .toolbar { position: static; padding: 12px; }
+      .directory { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="page-shell hero">
+      <div>
+        <p class="eyebrow">Pasantía 2025-2026</p>
+        <h1>Empresas colaboradoras</h1>
+        <p>Directorio de referencia para estudiantes que preparan solicitudes de pasantía, construido con los registros institucionales del proceso 2025-2026.</p>
+      </div>
+      <div class="stats" aria-label="Resumen del directorio">
+        <div class="stat"><strong>51</strong><span>empresas disponibles</span></div>
+        <div class="stat"><strong>99</strong><span>estudiantes vinculados</span></div>
+        <div class="stat"><strong>4</strong><span>áreas técnicas</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="toolbar" aria-label="Herramientas de búsqueda y filtrado">
+      <div class="search-row">
+        <label for="search">Buscar empresa, área o estudiante</label>
+        <span class="result-count" id="resultCount">51 empresas</span>
+      </div>
+      <input id="search" type="search" autocomplete="off" placeholder="Ejemplo: logistica, JCE, electricidad">
+      <div class="filter-row" aria-label="Filtros por área técnica">
+        <button class="filter-button is-active" type="button" data-area="all">Todas</button>
+        <button class="filter-button" type="button" data-area="Comercio y Mercadeo">Comercio y Mercadeo</button>
+          <button class="filter-button" type="button" data-area="Informática">Informática</button>
+          <button class="filter-button" type="button" data-area="Instalaciones Eléctricas">Instalaciones Eléctricas</button>
+          <button class="filter-button" type="button" data-area="Logística y Transporte">Logística y Transporte</button>
+      </div>
+    </section>
+
+    <section class="directory" id="directory" aria-label="Listado de empresas colaboradoras">
+      
+        <article class="company-card" data-company="Agencia Aduanal &amp; Comercio Exterior" data-areas="Logística y Transporte" data-search="agencia aduanal &amp; comercio exterior logistica y transporte scarlet tavarez pena">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">AA</div>
+            <div>
+              <h3>Agencia Aduanal &amp; Comercio Exterior</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Logística y Transporte</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Scarlet Tavarez Peña</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Agencia de Aduanas Álvaro Gestiones" data-areas="Informática" data-search="agencia de aduanas alvaro gestiones informatica genesis daniela vasquez pena">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">AD</div>
+            <div>
+              <h3>Agencia de Aduanas Álvaro Gestiones</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Informática</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Genesis Daniela Vasquez Peña</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Alcaldía del Distrito Nacional" data-areas="Informática|Instalaciones Eléctricas" data-search="alcaldia del distrito nacional informatica instalaciones electricas arlenys eridania tejeda sanchez franciel jose montano aracena keiler alexis arias alvarez maicol miguel ubri cuevas xaviel pereyra marte">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">AD</div>
+            <div>
+              <h3>Alcaldía del Distrito Nacional</h3>
+              <p>5 estudiantes registrados en 2 áreas técnicas.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Informática</span><span>Instalaciones Eléctricas</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Arlenys Eridania Tejeda Sanchez</li>
+              <li>Franciel Jose Montaño Aracena</li>
+              <li>Keiler Alexis Arias Alvarez</li>
+              <li>Maicol Miguel Ubri Cuevas</li>
+              <li>Xaviel Pereyra Marte</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Altacopa, S.A." data-areas="Comercio y Mercadeo|Logística y Transporte" data-search="altacopa, s.a. comercio y mercadeo logistica y transporte arielby misael perez sosa felix steven de los santos nunez melannie anais ruiz pena">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">AS</div>
+            <div>
+              <h3>Altacopa, S.A.</h3>
+              <p>3 estudiantes registrados en 2 áreas técnicas.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Comercio y Mercadeo</span><span>Logística y Transporte</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Arielby Misael Perez Sosa</li>
+              <li>Felix Steven De Los Santos Nuñez</li>
+              <li>Melannie Anais Ruiz Peña</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Autoridad Portuaria Dominicana" data-areas="Logística y Transporte" data-search="autoridad portuaria dominicana logistica y transporte heimi jamiris franco rodriguez">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">AP</div>
+            <div>
+              <h3>Autoridad Portuaria Dominicana</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Logística y Transporte</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Heimi Jamiris Franco Rodriguez</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Banco Agrícola" data-areas="Informática" data-search="banco agricola informatica justin pujols">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">BA</div>
+            <div>
+              <h3>Banco Agrícola</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Informática</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Justin Pujols</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Calzasturd" data-areas="Instalaciones Eléctricas" data-search="calzasturd instalaciones electricas jonas andres tejeda calcano">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">C</div>
+            <div>
+              <h3>Calzasturd</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Instalaciones Eléctricas</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Jonas Andres Tejeda Calcaño</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Capital Transport Solutions" data-areas="Logística y Transporte" data-search="capital transport solutions logistica y transporte mia esther lucas">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">CT</div>
+            <div>
+              <h3>Capital Transport Solutions</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Logística y Transporte</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Mia Esther Lucas</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Casa de España" data-areas="Informática" data-search="casa de espana informatica daimellys valeria pena">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">CD</div>
+            <div>
+              <h3>Casa de España</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Informática</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Daimellys Valeria Peña</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="CDN" data-areas="Informática" data-search="cdn informatica camila altagracia rosado garcia">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">C</div>
+            <div>
+              <h3>CDN</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Informática</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Camila Altagracia Rosado Garcia</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Centro Médico Real" data-areas="Logística y Transporte" data-search="centro medico real logistica y transporte karyme ravelo reyes">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">CM</div>
+            <div>
+              <h3>Centro Médico Real</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Logística y Transporte</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Karyme Ravelo Reyes</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Compu-futuro de los Ángeles" data-areas="Comercio y Mercadeo" data-search="compu-futuro de los angeles comercio y mercadeo jose enrique novas">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">CF</div>
+            <div>
+              <h3>Compu-futuro de los Ángeles</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Comercio y Mercadeo</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Jose Enrique Novas</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Creation Studios" data-areas="Informática" data-search="creation studios informatica bryan daniel beltre vargas">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">CS</div>
+            <div>
+              <h3>Creation Studios</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Informática</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Bryan Daniel Beltre Vargas</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Delta Comercial" data-areas="Logística y Transporte" data-search="delta comercial logistica y transporte alexa marie guzman estevez carlos saul jimenez turbi jeimy maria montero rosa">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">DC</div>
+            <div>
+              <h3>Delta Comercial</h3>
+              <p>3 estudiantes registrados en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Logística y Transporte</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Alexa Marie Guzman Estevez</li>
+              <li>Carlos Saul Jimenez Turbi</li>
+              <li>Jeimy Maria Montero Rosa</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Dirección General de Impuestos Internos" data-areas="Logística y Transporte" data-search="direccion general de impuestos internos logistica y transporte reyna luz matos montano">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">DG</div>
+            <div>
+              <h3>Dirección General de Impuestos Internos</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Logística y Transporte</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Reyna Luz Matos Montaño</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Distrito Educativo 15-03" data-areas="Comercio y Mercadeo|Logística y Transporte" data-search="distrito educativo 15-03 comercio y mercadeo logistica y transporte cruz mariel zapata brito julianni jasmin reyes almanzar marianny rosario hernandez mariely lora rodriguez michel moreta reyes sheyla lismar james mateo">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">DE</div>
+            <div>
+              <h3>Distrito Educativo 15-03</h3>
+              <p>6 estudiantes registrados en 2 áreas técnicas.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Comercio y Mercadeo</span><span>Logística y Transporte</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Cruz Mariel Zapata Brito</li>
+              <li>Julianni Jasmin Reyes Almanzar</li>
+              <li>Marianny Rosario Hernandez</li>
+              <li>Mariely Lora Rodriguez</li>
+              <li>Michel Moreta Reyes</li>
+              <li>Sheyla Lismar James Mateo</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Envases Tropicales" data-areas="Instalaciones Eléctricas" data-search="envases tropicales instalaciones electricas darlin emilio melo ramirez">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">ET</div>
+            <div>
+              <h3>Envases Tropicales</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Instalaciones Eléctricas</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Darlin Emilio Melo Ramirez</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="ETED" data-areas="Instalaciones Eléctricas|Logística y Transporte" data-search="eted instalaciones electricas logistica y transporte angel luis garcia garcia benjamin farina cordero genesis isabel antonio feliz jariel andres encarnacion chalas liz marie clase sanchez margaret esther taveras abreu raylin joel pujols gonzalez yabriel nicolas pena santana">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">E</div>
+            <div>
+              <h3>ETED</h3>
+              <p>8 estudiantes registrados en 2 áreas técnicas.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Instalaciones Eléctricas</span><span>Logística y Transporte</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Angel Luis Garcia Garcia</li>
+              <li>Benjamin Fariña Cordero</li>
+              <li>Genesis Isabel Antonio Feliz</li>
+              <li>Jariel Andres Encarnacion Chalas</li>
+              <li>Liz Marie Clase Sanchez</li>
+              <li>Margaret Esther Taveras Abreu</li>
+              <li>Raylin Joel Pujols Gonzalez</li>
+              <li>Yabriel Nicolas Peña Santana</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Ferretería Fuente de Amor" data-areas="Comercio y Mercadeo|Instalaciones Eléctricas|Logística y Transporte" data-search="ferreteria fuente de amor comercio y mercadeo instalaciones electricas logistica y transporte alex jose montero suero juan david alcantara sanchez lia omaylin payano santianny asencio">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">FF</div>
+            <div>
+              <h3>Ferretería Fuente de Amor</h3>
+              <p>4 estudiantes registrados en 3 áreas técnicas.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Comercio y Mercadeo</span><span>Instalaciones Eléctricas</span><span>Logística y Transporte</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Alex Jose Montero Suero</li>
+              <li>Juan David Alcantara Sanchez</li>
+              <li>Lia Omaylin Payano</li>
+              <li>Santianny Asencio</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Ferretería Pepe" data-areas="Comercio y Mercadeo|Logística y Transporte" data-search="ferreteria pepe comercio y mercadeo logistica y transporte alisson magarin ynfante leonela alanis gomez cedeno">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">FP</div>
+            <div>
+              <h3>Ferretería Pepe</h3>
+              <p>2 estudiantes registrados en 2 áreas técnicas.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Comercio y Mercadeo</span><span>Logística y Transporte</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Alisson Magarin Ynfante</li>
+              <li>Leonela Alanis Gomez Cedeño</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Frederic Schad" data-areas="Logística y Transporte" data-search="frederic schad logistica y transporte braian emmanuel valdez garcia yeury de leon encarnacion">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">FS</div>
+            <div>
+              <h3>Frederic Schad</h3>
+              <p>2 estudiantes registrados en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Logística y Transporte</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Braian Emmanuel Valdez Garcia</li>
+              <li>Yeury De Leon Encarnacion</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Haina International Terminals (HIT)" data-areas="Instalaciones Eléctricas|Logística y Transporte" data-search="haina international terminals (hit) instalaciones electricas logistica y transporte charlenis matos de los santos elizabeth carolina garcia castillo jesus miguel feliz garcia ruth mariel diaz ramirez">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">HI</div>
+            <div>
+              <h3>Haina International Terminals (HIT)</h3>
+              <p>4 estudiantes registrados en 2 áreas técnicas.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Instalaciones Eléctricas</span><span>Logística y Transporte</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Charlenis Matos De Los Santos</li>
+              <li>Elizabeth Carolina Garcia Castillo</li>
+              <li>Jesus Miguel Feliz Garcia</li>
+              <li>Ruth Mariel Diaz Ramirez</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Harmony Glass SRL" data-areas="Comercio y Mercadeo" data-search="harmony glass srl comercio y mercadeo arianna michelle marte ramos">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">HG</div>
+            <div>
+              <h3>Harmony Glass SRL</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Comercio y Mercadeo</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Arianna Michelle Marte Ramos</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Hogar Escuela Rosa Duarte" data-areas="Informática" data-search="hogar escuela rosa duarte informatica emely beatriz peralta baez jeison javier uceta baez">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">HE</div>
+            <div>
+              <h3>Hogar Escuela Rosa Duarte</h3>
+              <p>2 estudiantes registrados en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Informática</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Emely Beatriz Peralta Baez</li>
+              <li>Jeison Javier Uceta Baez</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Homewood Suites by Hilton" data-areas="Instalaciones Eléctricas" data-search="homewood suites by hilton instalaciones electricas jeansenny david martinez rojas">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">HS</div>
+            <div>
+              <h3>Homewood Suites by Hilton</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Instalaciones Eléctricas</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Jeansenny David Martinez Rojas</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Hospital General de las Fuerzas Armadas" data-areas="Informática" data-search="hospital general de las fuerzas armadas informatica cristal mariel valenzuela arias sarah victoria cabrera reyes">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">HG</div>
+            <div>
+              <h3>Hospital General de las Fuerzas Armadas</h3>
+              <p>2 estudiantes registrados en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Informática</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Cristal Mariel Valenzuela Arias</li>
+              <li>Sarah Victoria Cabrera Reyes</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Hospital General Doctor José Vinicio Calventi" data-areas="Logística y Transporte" data-search="hospital general doctor jose vinicio calventi logistica y transporte rusbelt adrian gavilan feliz">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">HG</div>
+            <div>
+              <h3>Hospital General Doctor José Vinicio Calventi</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Logística y Transporte</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Rusbelt Adrian Gavilan Feliz</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Instituto de Seguridad Social de las Fuerzas Armadas" data-areas="Comercio y Mercadeo|Logística y Transporte" data-search="instituto de seguridad social de las fuerzas armadas comercio y mercadeo logistica y transporte mailyn esther heredia montero vangely marie reynoso">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">ID</div>
+            <div>
+              <h3>Instituto de Seguridad Social de las Fuerzas Armadas</h3>
+              <p>2 estudiantes registrados en 2 áreas técnicas.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Comercio y Mercadeo</span><span>Logística y Transporte</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Mailyn Esther Heredia Montero</li>
+              <li>Vangely Marie Reynoso</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Instituto Nacional de Aguas Potables y Alcantarillados" data-areas="Logística y Transporte" data-search="instituto nacional de aguas potables y alcantarillados logistica y transporte jaronli maciel camilo de la nuez">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">IN</div>
+            <div>
+              <h3>Instituto Nacional de Aguas Potables y Alcantarillados</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Logística y Transporte</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Jaronli Maciel Camilo De La Nuez</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Instituto Superior de Estudios Educativos Pedro Poveda" data-areas="Informática" data-search="instituto superior de estudios educativos pedro poveda informatica anthony philoxene omuscat deivy valdez de la rosa enmanuel canario mora jhostim alexander galan caraballo">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">IS</div>
+            <div>
+              <h3>Instituto Superior de Estudios Educativos Pedro Poveda</h3>
+              <p>4 estudiantes registrados en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Informática</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Anthony Philoxene Omuscat</li>
+              <li>Deivy Valdez De La Rosa</li>
+              <li>Enmanuel Canario Mora</li>
+              <li>Jhostim Alexander Galan Caraballo</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="ISFODOSU" data-areas="Instalaciones Eléctricas" data-search="isfodosu instalaciones electricas enmanuel alexander sanchez canela">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">I</div>
+            <div>
+              <h3>ISFODOSU</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Instalaciones Eléctricas</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Enmanuel Alexander Sanchez Canela</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Junta Central Electoral" data-areas="Informática|Logística y Transporte" data-search="junta central electoral informatica logistica y transporte asael tavarez burgos franchesca gonzalez minaya jose david destin evangelista juan diego cavallo perez kate lorens estevez perez sahid martinez medina sebastian yadel geronimo yancen garcia galvan">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">JC</div>
+            <div>
+              <h3>Junta Central Electoral</h3>
+              <p>8 estudiantes registrados en 2 áreas técnicas.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Informática</span><span>Logística y Transporte</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Asael Tavarez Burgos</li>
+              <li>Franchesca Gonzalez Minaya</li>
+              <li>Jose David Destin Evangelista</li>
+              <li>Juan Diego Cavallo Perez</li>
+              <li>Kate Lorens Estevez Perez</li>
+              <li>Sahid Martínez Medina</li>
+              <li>Sebastian Yadel Geronimo</li>
+              <li>Yancen Garcia Galvan</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Junta de Aviación Civil" data-areas="Logística y Transporte" data-search="junta de aviacion civil logistica y transporte jose angel merced veras acosta">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">JD</div>
+            <div>
+              <h3>Junta de Aviación Civil</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Logística y Transporte</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Jose Angel Merced Veras Acosta</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Listín Diario" data-areas="Informática" data-search="listin diario informatica emely marie gonzalez encarnacion">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">LD</div>
+            <div>
+              <h3>Listín Diario</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Informática</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Emely Marie Gonzalez Encarnacion</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Ministerio de Agricultura" data-areas="Instalaciones Eléctricas" data-search="ministerio de agricultura instalaciones electricas hilary jeraimy pena mauro">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">MD</div>
+            <div>
+              <h3>Ministerio de Agricultura</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Instalaciones Eléctricas</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Hilary Jeraimy Peña Mauro</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Ministerio de Industria, Comercio y Mipymes" data-areas="Comercio y Mercadeo" data-search="ministerio de industria, comercio y mipymes comercio y mercadeo pedro jose terrero garcia">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">MD</div>
+            <div>
+              <h3>Ministerio de Industria, Comercio y Mipymes</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Comercio y Mercadeo</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Pedro Jose Terrero Garcia</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Ministerio de Medio Ambiente" data-areas="Logística y Transporte" data-search="ministerio de medio ambiente logistica y transporte hillary julianne perez duran">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">MD</div>
+            <div>
+              <h3>Ministerio de Medio Ambiente</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Logística y Transporte</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Hillary Julianne Perez Duran</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Navisfret, S.R.L." data-areas="Logística y Transporte" data-search="navisfret, s.r.l. logistica y transporte nikaury altagracia franco aquino">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">NS</div>
+            <div>
+              <h3>Navisfret, S.R.L.</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Logística y Transporte</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Nikaury Altagracia Franco Aquino</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Operadora Metropolitana de Servicios de Autobuses" data-areas="Logística y Transporte" data-search="operadora metropolitana de servicios de autobuses logistica y transporte dileynni heredia contreras">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">OM</div>
+            <div>
+              <h3>Operadora Metropolitana de Servicios de Autobuses</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Logística y Transporte</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Dileynni Heredia Contreras</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Papidpack" data-areas="Logística y Transporte" data-search="papidpack logistica y transporte ana patricia cuevas ogando">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">P</div>
+            <div>
+              <h3>Papidpack</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Logística y Transporte</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Ana Patricia Cuevas Ogando</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Pappaterra Montolío, SAS" data-areas="Comercio y Mercadeo|Instalaciones Eléctricas|Logística y Transporte" data-search="pappaterra montolio, sas comercio y mercadeo instalaciones electricas logistica y transporte camila rodriguez ramirez daismery hiraldo cuevas francisco alberto del rosario perez franconi arias fortuna perla maciel encarnacion vicente">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">PM</div>
+            <div>
+              <h3>Pappaterra Montolío, SAS</h3>
+              <p>5 estudiantes registrados en 3 áreas técnicas.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Comercio y Mercadeo</span><span>Instalaciones Eléctricas</span><span>Logística y Transporte</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Camila Rodriguez Ramirez</li>
+              <li>Daismery Hiraldo Cuevas</li>
+              <li>Francisco Alberto Del Rosario Perez</li>
+              <li>Franconi Arias Fortuna</li>
+              <li>Perla Maciel Encarnacion Vicente</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Plásticos Comerciales" data-areas="Logística y Transporte" data-search="plasticos comerciales logistica y transporte angel silvestre rodriguez de la cruz">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">PC</div>
+            <div>
+              <h3>Plásticos Comerciales</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Logística y Transporte</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Angel Silvestre Rodriguez De La Cruz</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Reminter" data-areas="Comercio y Mercadeo" data-search="reminter comercio y mercadeo nicole paulino solis">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">R</div>
+            <div>
+              <h3>Reminter</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Comercio y Mercadeo</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Nicole Paulino Solis</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Santo Domingo Country Club" data-areas="Informática" data-search="santo domingo country club informatica emidriany ramirez santana">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">SD</div>
+            <div>
+              <h3>Santo Domingo Country Club</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Informática</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Emidriany Ramírez Santana</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Santo Domingo Country, SRL" data-areas="Comercio y Mercadeo" data-search="santo domingo country, srl comercio y mercadeo julianny manon ramirez">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">SD</div>
+            <div>
+              <h3>Santo Domingo Country, SRL</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Comercio y Mercadeo</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Julianny Mañon Ramirez</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Seguriasa" data-areas="Informática" data-search="seguriasa informatica marcos noel lebron feliz">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">S</div>
+            <div>
+              <h3>Seguriasa</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Informática</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Marcos Noel Lebron Feliz</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Service Travel" data-areas="Comercio y Mercadeo" data-search="service travel comercio y mercadeo marie angely del rosario ventura">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">ST</div>
+            <div>
+              <h3>Service Travel</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Comercio y Mercadeo</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Marie Angely Del Rosario Ventura</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Servicios Aduanales Franmar, SRL" data-areas="Instalaciones Eléctricas" data-search="servicios aduanales franmar, srl instalaciones electricas justin marinez ubri">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">SA</div>
+            <div>
+              <h3>Servicios Aduanales Franmar, SRL</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Instalaciones Eléctricas</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Justin Mariñez Ubri</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Soler Computer" data-areas="Informática" data-search="soler computer informatica hansel arturo perez ramirez juan jose destin luis miguel portes morillo wellington junior ogando">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">SC</div>
+            <div>
+              <h3>Soler Computer</h3>
+              <p>4 estudiantes registrados en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Informática</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Hansel Arturo Pérez Ramírez</li>
+              <li>Juan Jose Destin</li>
+              <li>Luis Miguel Portes Morillo</li>
+              <li>Wellington Junior Ogando</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="UFHEC" data-areas="Comercio y Mercadeo" data-search="ufhec comercio y mercadeo yuderka genao">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">U</div>
+            <div>
+              <h3>UFHEC</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Comercio y Mercadeo</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Yuderka Genao</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="company-card" data-company="Universidad Pedro Henríquez Ureña" data-areas="Informática" data-search="universidad pedro henriquez urena informatica cesar david pineda veras">
+          <div class="company-main">
+            <div class="company-mark" aria-hidden="true">UP</div>
+            <div>
+              <h3>Universidad Pedro Henríquez Ureña</h3>
+              <p>1 estudiante registrado en 1 área técnica.</p>
+            </div>
+          </div>
+          <div class="area-tags" aria-label="Áreas técnicas"><span>Informática</span></div>
+          <details>
+            <summary>Ver estudiantes vinculados</summary>
+            <ul>
+              <li>Cesar David Pineda Veras</li>
+            </ul>
+          </details>
+        </article>
+    </section>
+
+    <p class="empty-state" id="emptyState">No hay empresas que coincidan con esa búsqueda o filtro.</p>
+  </main>
+
+  <footer>
+    <div class="page-shell">Archivo independiente generado a partir de la data de pasantes 2025-2026. Uso sugerido: orientación para nuevas solicitudes de pasantía.</div>
+  </footer>
+
+  <script>
+    const searchInput = document.querySelector('#search');
+    const resultCount = document.querySelector('#resultCount');
+    const emptyState = document.querySelector('#emptyState');
+    const cards = Array.from(document.querySelectorAll('.company-card'));
+    const filters = Array.from(document.querySelectorAll('.filter-button'));
+    let activeArea = 'all';
+
+    const normalize = (value) => value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+
+    function applyFilters() {
+      const query = normalize(searchInput.value);
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const searchMatch = card.dataset.search.includes(query);
+        const areaMatch = activeArea === 'all' || card.dataset.areas.split('|').includes(activeArea);
+        const show = searchMatch && areaMatch;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      resultCount.textContent = `${visible} ${visible === 1 ? 'empresa' : 'empresas'}`;
+      emptyState.style.display = visible === 0 ? 'block' : 'none';
+    }
+
+    filters.forEach((button) => {
+      button.addEventListener('click', () => {
+        filters.forEach((item) => item.classList.remove('is-active'));
+        button.classList.add('is-active');
+        activeArea = button.dataset.area;
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener('input', applyFilters);
+  </script>
+</body>
+</html>
+
